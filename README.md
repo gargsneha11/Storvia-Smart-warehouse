@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Storvia – Smart Warehouse Management System
 
 ## About the Project
