@@ -1,6 +1,10 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { signup } from "../services/api";
+import Input from "../components/common/Input";
+import Button from "../components/common/Button";
+import AlertBanner from "../components/common/AlertBanner";
+import BrandMark from "../components/layout/BrandMark";
 
 export default function Signup() {
   const navigate = useNavigate();
@@ -50,77 +54,87 @@ export default function Signup() {
   }
 
   return (
-    <main className="auth-page">
-      <div className="auth-container">
-        <h1>Storvia</h1>
-        <h2>Create Account</h2>
-
-        <form onSubmit={handleSubmit}>
-          <div className="form-group">
-            <label htmlFor="name">Name</label>
-            <input
-              type="text"
-              id="name"
-              name="name"
-              placeholder="Enter your name"
-              value={form.name}
-              onChange={handleChange}
-              required
-            />
+    <main className="min-h-screen flex items-center justify-center bg-bg-body px-4 py-8 sm:p-8">
+      <div className="w-full max-w-[430px] bg-white px-6 py-8 sm:p-10 rounded-2xl border border-slate-200 shadow-[0_15px_40px_rgba(15,23,42,0.08)]">
+        <div className="flex flex-col items-center text-center mb-7">
+          <div className="flex items-center gap-2.5 mb-2">
+            <BrandMark className="w-8 h-8" />
+            <h1 className="text-3xl font-extrabold tracking-tight text-primary">
+              Storvia
+            </h1>
           </div>
+          <div className="w-9 h-1 bg-accent rounded-full mb-5" />
+          <h2 className="text-lg font-medium text-slate-500">
+            Create Account
+          </h2>
+        </div>
 
-          <div className="form-group">
-            <label htmlFor="email">Email</label>
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="Enter your email"
-              value={form.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
+        <AlertBanner msg={error} type="error" onClose={() => setError("")} />
 
-          <div className="form-group">
-            <label htmlFor="password">Password</label>
-            <input
-              type="password"
-              id="password"
-              name="password"
-              placeholder="Enter your password"
-              value={form.password}
-              onChange={handleChange}
-              required
-            />
-          </div>
+        <form onSubmit={handleSubmit} className="space-y-4">
+          <Input
+            label="Name"
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your name"
+            autoComplete="name"
+            value={form.name}
+            onChange={handleChange}
+            required
+          />
 
-          <div className="form-group">
-            <label htmlFor="confirmPassword">Confirm Password</label>
-            <input
-              type="password"
-              id="confirmPassword"
-              name="confirmPassword"
-              placeholder="Enter your password again"
-              value={form.confirmPassword}
-              onChange={handleChange}
-              required
-            />
-          </div>
+          <Input
+            label="Email"
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            autoComplete="email"
+            value={form.email}
+            onChange={handleChange}
+            required
+          />
 
-          {error && (
-            <p className="auth-link" style={{ color: "red" }}>
-              {error}
-            </p>
-          )}
+          <Input
+            label="Password"
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autoComplete="new-password"
+            value={form.password}
+            onChange={handleChange}
+            required
+          />
 
-          <button type="submit" disabled={loading}>
+          <Input
+            label="Confirm Password"
+            type="password"
+            id="confirmPassword"
+            name="confirmPassword"
+            placeholder="Enter your password again"
+            autoComplete="new-password"
+            value={form.confirmPassword}
+            onChange={handleChange}
+            required
+          />
+
+          <Button
+            type="submit"
+            fullWidth
+            loading={loading}
+            className="mt-2"
+          >
             {loading ? "Creating Account..." : "Create Account"}
-          </button>
+          </Button>
         </form>
 
-        <p className="auth-link">
-          Already have an account? <Link to="/login">Login</Link>
+        <p className="mt-6 text-center text-sm text-slate-500">
+          Already have an account?{" "}
+          <Link to="/login" className="text-accent-hover font-semibold hover:underline">
+            Login
+          </Link>
         </p>
       </div>
     </main>
