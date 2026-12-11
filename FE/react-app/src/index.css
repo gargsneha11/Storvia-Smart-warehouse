@@ -1,6 +1,0 @@
-/* Import all existing Storvia CSS in the correct cascade order */
-@import './assets/style.css';
-@import './assets/alert.css';
-@import './assets/home.css';
-@import './assets/analytics.css';
-@import './assets/warehouse.css';
